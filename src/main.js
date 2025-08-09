@@ -253,7 +253,9 @@ const quill = new Quill('#editor', {
 },);
 
 // Add this to update counters on any Quill text change
-quill.on('text-change', function() {
+quill.on('text-change', function(delta, oldDelta, source) {
+  if (source !== 'user') return;
+
   clearTimeout(timer);
   timer = setTimeout(handleTextChange, timeout);
 });
